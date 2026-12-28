@@ -30,15 +30,21 @@ class WeatherRepositoryImpl @Inject constructor(
 
     override suspend fun searchLocations(query: String): LocationSearchResult {
         return try {
-            val now = System.currentTimeMillis()
             val locations = api.searchLocations(apiKey, query).map { it.toDomain() }
-            dao.upsertLocations(locations.map { it.toEntity(now) })
             LocationSearchResult(locations, fromCache = false)
         } catch (error: IOException) {
             LocationSearchResult(
                 locations = dao.searchCachedLocations(query).map { it.toDomain() },
                 fromCache = true,
             )
+        } catch (error: Throwable) {
+            throw error.toWeatherException()
+        }
+    }
+
+    override suspend fun saveRecentLocation(location: WeatherLocation) {
+        try {
+            dao.upsertLocations(listOf(location.toEntity(System.currentTimeMillis())))
         } catch (error: Throwable) {
             throw error.toWeatherException()
         }

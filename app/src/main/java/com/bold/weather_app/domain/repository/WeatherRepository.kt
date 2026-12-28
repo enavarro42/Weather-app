@@ -10,6 +10,8 @@ interface WeatherRepository {
 
     suspend fun searchLocations(query: String): LocationSearchResult
 
+    suspend fun saveRecentLocation(location: WeatherLocation)
+
     fun observeForecast(locationId: Int): Flow<WeatherForecast?>
 
     suspend fun refreshForecast(location: WeatherLocation)

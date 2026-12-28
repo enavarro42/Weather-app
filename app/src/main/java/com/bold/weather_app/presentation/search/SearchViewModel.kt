@@ -7,6 +7,7 @@ import com.bold.weather_app.domain.model.WeatherException
 import com.bold.weather_app.domain.model.WeatherLocation
 import com.bold.weather_app.domain.repository.NetworkMonitor
 import com.bold.weather_app.domain.usecase.ObserveRecentLocationsUseCase
+import com.bold.weather_app.domain.usecase.SaveRecentLocationUseCase
 import com.bold.weather_app.domain.usecase.SearchLocationsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -26,6 +27,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.scan
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 @HiltViewModel
@@ -33,6 +35,7 @@ class SearchViewModel @Inject constructor(
     private val savedStateHandle: SavedStateHandle,
     observeRecentLocations: ObserveRecentLocationsUseCase,
     private val searchLocations: SearchLocationsUseCase,
+    private val saveRecentLocation: SaveRecentLocationUseCase,
     networkMonitor: NetworkMonitor,
 ) : ViewModel() {
     private val query = savedStateHandle.getStateFlow(KEY_QUERY, "")
@@ -84,6 +87,10 @@ class SearchViewModel @Inject constructor(
     fun retry() {
         val value = query.value.trim()
         if (value.length >= MIN_QUERY_LENGTH) retryRequests.tryEmit(value)
+    }
+
+    fun onLocationSelected(location: WeatherLocation) {
+        viewModelScope.launch { saveRecentLocation(location) }
     }
 
     private fun search(requestedQuery: String): Flow<SearchEvent> {

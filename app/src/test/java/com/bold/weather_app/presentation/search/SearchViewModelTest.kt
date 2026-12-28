@@ -8,8 +8,10 @@ import com.bold.weather_app.domain.model.WeatherLocation
 import com.bold.weather_app.domain.repository.NetworkMonitor
 import com.bold.weather_app.domain.repository.WeatherRepository
 import com.bold.weather_app.domain.usecase.ObserveRecentLocationsUseCase
+import com.bold.weather_app.domain.usecase.SaveRecentLocationUseCase
 import com.bold.weather_app.domain.usecase.SearchLocationsUseCase
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
@@ -158,10 +160,23 @@ class SearchViewModelTest {
         }
     }
 
+    @Test
+    fun `selecting location saves only that location as recent`() = runTest(dispatcher) {
+        val selectedLocation = location(7, "Bogotá")
+        coEvery { repository.saveRecentLocation(selectedLocation) } returns Unit
+        val viewModel = createViewModel()
+
+        viewModel.onLocationSelected(selectedLocation)
+        runCurrent()
+
+        coVerify(exactly = 1) { repository.saveRecentLocation(selectedLocation) }
+    }
+
     private fun createViewModel() = SearchViewModel(
         savedStateHandle = SavedStateHandle(),
         observeRecentLocations = ObserveRecentLocationsUseCase(repository),
         searchLocations = SearchLocationsUseCase(repository),
+        saveRecentLocation = SaveRecentLocationUseCase(repository),
         networkMonitor = networkMonitor,
     )
 }
