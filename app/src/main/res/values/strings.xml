@@ -1,3 +1,31 @@
 <resources>
-    <string name="app_name">Weather-app</string>
+    <string name="app_name">Clima</string>
+    <string name="search_title">Explora el clima</string>
+    <string name="search_subtitle">Consulta hoy y los próximos dos días</string>
+    <string name="search_placeholder">Ciudad o ubicación</string>
+    <string name="search_clear">Limpiar búsqueda</string>
+    <string name="search_recent_title">Ubicaciones recientes</string>
+    <string name="search_results_title">Resultados</string>
+    <string name="search_prompt_title">¿Dónde quieres consultar?</string>
+    <string name="search_prompt_body">Escribe al menos dos letras para buscar una ubicación.</string>
+    <string name="search_empty_title">Sin coincidencias</string>
+    <string name="search_empty_body">No encontramos ubicaciones para “%1$s”.</string>
+    <string name="offline">Sin conexión</string>
+    <string name="cached_results">Resultados guardados</string>
+    <string name="network_error_title">Revisa tu conexión</string>
+    <string name="network_error_body">No pudimos actualizar el clima. Puedes intentarlo de nuevo.</string>
+    <string name="service_error_title">No pudimos consultar el clima</string>
+    <string name="service_error_body">Ocurrió un problema inesperado. Inténtalo nuevamente.</string>
+    <string name="retry">Reintentar</string>
+    <string name="back">Volver</string>
+    <string name="current_weather">Clima actual</string>
+    <string name="forecast_title">Pronóstico de 3 días</string>
+    <string name="today">Hoy</string>
+    <string name="temperature_celsius">%1$.1f °C</string>
+    <string name="average_temperature">Promedio</string>
+    <string name="last_updated">Actualizado: %1$s</string>
+    <string name="cached_warning">Mostrando la última información guardada.</string>
+    <string name="refreshing">Actualizando…</string>
+    <string name="location_weather_icon">Estado: %1$s</string>
+    <string name="loading_weather">Cargando pronóstico…</string>
 </resources>
